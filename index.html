@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NilaBoyGamer</title>
+
+<style>
+/* --------------------- General Body --------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    background: #001f3f; /* Nil Blue background */
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+/* --------------------- Particle Canvas --------------------- */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Behind all content */
+}
+
+/* --------------------- Headers & Text --------------------- */
+h1, h2, p {
+    position: relative;
+    z-index: 1; /* In front of particles */
+}
+
+@keyframes slideFade {
+    0% { opacity: 0; transform: translateY(-50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    animation: slideFade 2s ease-out;
+    text-align: center;
+    color: white;
+}
+
+h2 {
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+}
+
+p {
+    color: white;
+    margin: 20px;
+    line-height: 1.6;
+}
+
+/* --------------------- Buttons --------------------- */
+button {
+    font-size: 30px;
+    padding: 15px 40px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    z-index: 1;
+}
+
+button:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* --------------------- Video Section --------------------- */
+.video-section {
+    text-align: center;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------- Video Card & Hover Popup --------------------- */
+.video-card-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.video-card-container img {
+    width: 320px;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.video-card-container:hover img {
+    transform: scale(1.05);
+    opacity: 0.7; /* Thumbnail fades slightly */
+}
+
+.video-popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    z-index: 10;
+    width: 320px;  /* same as thumbnail */
+    height: 180px; /* 16:9 ratio */
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- --------------------- Particle Canvas --------------------- -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- --------------------- Channel Banner --------------------- -->
+<div style="text-align: center; margin-top: 20px; position: relative; z-index:1;">
+    <img src="https://yt3.googleusercontent.com/0bxMNdJRSF8Del2HqS0By3gOkd_AqwkhgfrSxcfKZTxoJj_F3z3BFfKb-8ga9z0OJ5BWWlnZGA=w1060-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj" 
+         alt="NilaBoyGamer Banner"
+         style="
+            width: 100%; 
+            max-width: 1600px; 
+            border-radius: 15px; 
+            opacity: 0; 
+            transform: scale(0.95);
+            animation: fadeZoom 1.2s forwards;
+            animation-delay: 0.3s;
+         ">
+</div>
+
+<!-- Animation CSS -->
+<style>
+@keyframes fadeZoom {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+
+
+<h1>🎮 Welcome to NilaBoyGamer</h1>
+
+<p>🌍 Based in Sri Lanka 🇱🇰, we bring epic gaming moments, tutorials, and fun challenges straight to your screen.  
+🕹️ Minecraft adventures & creative builds 🏰 | Gameplay walkthroughs & tips 💡 | Fun challenges, collabs & entertainment 🎉 | Gaming news & updates.</p>
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="https://www.youtube.com/@NilaBoyGamer" target="_blank">
+        <button><b>Subscribe</b></button>
+    </a>
+</div>
+
+<!-- --------------------- Featured Videos --------------------- -->
+<h2>🎬 Featured Videos</h2>
+<div class="video-section">
+
+  <div class="video-card-container">
+    <a href="https://www.youtube.com/watch?v=qt1xF0WURJA" target="_blank">
+      <img src="https://img.youtube.com/vi/qt1xF0WURJA/maxresdefault.jpg" alt="Video 1">
+    </a>
+    <div class="video-popup">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/qt1xF0WURJA?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="video-card-container">
+    <a href="https://www.youtube.com/watch?v=Uq1x_gk9UiQ" target="_blank">
+      <img src="https://img.youtube.com/vi/Uq1x_gk9UiQ/maxresdefault.jpg" alt="Video 2">
+    </a>
+    <div class="video-popup">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/Uq1x_gk9UiQ?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+</div>
+
+<!-- --------------------- Live Videos --------------------- -->
+<h2>🔴 Live Section</h2>
+<div class="video-section">
+
+  <div class="video-card-container">
+    <a href="https://www.youtube.com/watch?v=HgXsDoDAOyA" target="_blank">
+      <img src="https://img.youtube.com/vi/HgXsDoDAOyA/maxresdefault.jpg" alt="Live 1">
+    </a>
+    <div class="video-popup">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/HgXsDoDAOyA?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="video-card-container">
+    <a href="https://www.youtube.com/watch?v=UxqqW8qWWxc" target="_blank">
+      <img src="https://img.youtube.com/vi/UxqqW8qWWxc/maxresdefault.jpg" alt="Live 2">
+    </a>
+    <div class="video-popup">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/UxqqW8qWWxc?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="video-card-container">
+    <a href="https://www.youtube.com/watch?v=vyckWpKvGcw" target="_blank">
+      <img src="https://img.youtube.com/vi/vyckWpKvGcw/maxresdefault.jpg" alt="Live 3">
+    </a>
+    <div class="video-popup">
+      <iframe width="320" height="180" src="https://www.youtube.com/embed/vyckWpKvGcw?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+</div>
+
+<!-- --------------------- Particle Animation Script --------------------- -->
+<script>
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray;
+
+class Particle {
+    constructor(x, y, size, speedX, speedY) {
+        this.x = x;
+        this.y = y;
+        this.size = size;
+        this.speedX = speedX;
+        this.speedY = speedY;
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if(this.x > canvas.width) this.x = 0;
+        if(this.x < 0) this.x = canvas.width;
+        if(this.y > canvas.height) this.y = 0;
+        if(this.y < 0) this.y = canvas.height;
+    }
+    draw() {
+        ctx.fillStyle = 'lightblue';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function init() {
+    particlesArray = [];
+    let numberOfParticles = 100;
+    for(let i=0; i<numberOfParticles; i++){
+        let size = Math.random()*3 + 1;
+        let x = Math.random()*canvas.width;
+        let y = Math.random()*canvas.height;
+        let speedX = (Math.random()-0.5)*1;
+        let speedY = (Math.random()-0.5)*1;
+        particlesArray.push(new Particle(x,y,size,speedX,speedY));
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+
+init();
+animate();
+
+window.addEventListener('resize', ()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    init();
+});
+</script>
+
+
+
+
+
+
+
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="https://chat.whatsapp.com/HQQReMrmoiQBDNxXwFttEz" target="_blank" style="text-decoration: none;">
+        <button style="
+            background-color: #25D366;       /* WhatsApp green */
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        " 
+        onmouseover="this.style.backgroundColor='#1DA851'; this.style.transform='scale(1.05)';"
+        onmouseout="this.style.backgroundColor='#25D366'; this.style.transform='scale(1)';"
+        >
+            Join WhatsApp Group
+        </button>
+    </a>
+</div>
+
+
+
+
+
+
+</body>
+
+</html>
